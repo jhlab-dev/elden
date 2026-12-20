@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diário das Terras Intermédias — Guia de Campo do Mago (Elden Ring)</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Inter e JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS: DARK PARCHMENT & ERDTREE BRASS (NOITE DE LIMGRAVE)
+       ===================================================================== */
+    :root {
+      --bg-main: #12110F;
+      --bg-card: #1A1815;
+      --bg-elevated: #23201C;
+      --border-subtle: #2F2B25;
+      --text-primary: #E6E0D4;
+      --text-secondary: #9C9486;
+      --accent-gold: #C5A059;
+      --accent-magic: #6C8E9E;
+      --accent-done: #6A8A68;
+      --accent-alert: #A8584B;
+      --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* TEMA CLARO: PERGAMINHO DIURNO */
+    [data-theme="light"] {
+      --bg-main: #F4EFE6;
+      --bg-card: #FBF8F2;
+      --bg-elevated: #EFE9DD;
+      --border-subtle: #DFD7C8;
+      --text-primary: #26221D;
+      --text-secondary: #6B6358;
+      --accent-gold: #8F6D32;
+      --accent-magic: #42687A;
+      --accent-done: #476945;
+      --accent-alert: #9A4437;
+      --shadow-soft: 0 8px 24px rgba(38, 34, 29, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .accent-gold { color: var(--accent-gold); }
+    .accent-magic { color: var(--accent-magic); }
+    .accent-done { color: var(--accent-done); }
+    .accent-alert { color: var(--accent-alert); }
+
+    .border-subtle {
+      border-color: var(--border-subtle);
+    }
+
+    /* Navegação ativa */
+    .nav-item {
+      color: var(--text-secondary);
+      border-left: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+    }
+    .nav-item.active {
+      color: var(--accent-gold);
+      background-color: var(--bg-elevated);
+      border-left-color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .mobile-tab {
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .mobile-tab.active {
+      color: var(--accent-gold);
+      border-bottom-color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    /* Checkbox editorial customizado */
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-main);
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .custom-check:hover {
+      border-color: var(--accent-gold);
+    }
+    .custom-check:checked {
+      background-color: var(--accent-done);
+      border-color: var(--accent-done);
+    }
+    .custom-check:checked::before {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid #FBF8F2;
+      border-bottom: 2px solid #FBF8F2;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    /* Range slider editorial */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-subtle);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      cursor: pointer;
+      border: 2px solid var(--bg-card);
+    }
+
+    /* Animação discreta */
+    .fade-panel {
+      animation: fadePanel 0.22s ease-out forwards;
+    }
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scrollbar limpa */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Impressão / Salvar como PDF */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #1A1815 !important;
+      }
+      aside, #mobile-header, .no-print, #toast-container, #reset-modal, iframe {
+        display: none !important;
+      }
+      main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .tab-section {
+        display: block !important;
+        page-break-after: always;
+      }
+      .surface-card, .surface-elevated {
+        background: #FFFFFF !important;
+        border: 1px solid #D6CFC2 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       BARRA LATERAL FIXA (DESKTOP >= 1024px)
+       ===================================================================== -->
+  <aside class="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:w-[260px] surface-card border-r border-t-0 border-b-0 border-l-0 z-30">
+    <!-- Cabeçalho da Sidebar -->
+    <div class="p-6 border-b border-subtle">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 accent-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5.5 7.5c4 2.2 9 2.2 13 0M5.5 16.5c4-2.2 9-2.2 13 0" />
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.45" />
+          </svg>
+          <span class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-muted">Guia de Campo</span>
+        </div>
+        <button onclick="toggleTheme()" title="Alternar tema claro/escuro"
+          class="p-1.5 rounded-lg surface-elevated hover:opacity-80 transition cursor-pointer" aria-label="Alternar tema">
+          <svg id="theme-icon-desktop" class="w-4 h-4 accent-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+        </button>
+      </div>
+      <h1 class="font-editorial text-2xl font-bold leading-tight tracking-tight">
+        Diário das Terras Intermédias
+      </h1>
+      <p class="text-xs text-muted mt-1">Compêndio do Mago • Elden Ring</p>
+    </div>
+
+    <!-- Progresso Geral -->
+    <div class="px-6 py-4 border-b border-subtle">
+      <div class="flex items-center justify-between text-xs mb-2">
+        <span class="text-muted">Progresso da Rota</span>
+        <span id="sidebar-progress-text" class="font-mono-tech text-xs accent-gold">0%</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-main);">
+        <div id="sidebar-progress-bar" class="h-full transition-all duration-500" style="width: 0%; background-color: var(--accent-gold);"></div>
+      </div>
+    </div>
+
+    <!-- Navegação das 6 Abas -->
+    <nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto" aria-label="Navegação lateral">
+      <button onclick="switchTab('rota')" data-tab="rota" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-r-lg text-sm text-left cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <span>Rota &amp; Progresso</span>
+      </button>
+
+      <button onclick="switchTab('segredos')" data-tab="segredos" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-r-lg text-sm text-left cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8-4.9-3.6h6.1L12 3z" />
+        </svg>
+        <span>Segredos &amp; Diversão</span>
+      </button>
+
+      <button onclick="switchTab('loot')" data-tab="loot" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-r-lg text-sm text-left cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+        <span>Guia do Zé Lootinho</span>
+      </button>
+
+      <button onclick="switchTab('mapa')" data-tab="mapa" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-r-lg text-sm text-left cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+        </svg>
+        <span>Mapa &amp; MapGenie</span>
+      </button>
+
+      <button onclick="switchTab('tatica')" data-tab="tatica" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-r-lg text-sm text-left cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>Tática Souls</span>
+      </button>
+
+      <button onclick="switchTab('build')" data-tab="build" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-r-lg text-sm text-left cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span>Build &amp; Planejador</span>
+      </button>
+    </nav>
+
+    <!-- Ações de Arquivo & Impressão -->
+    <div class="p-4 border-t border-subtle space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="exportProgressJSON()" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg surface-elevated hover:opacity-85 text-xs transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 accent-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>Exportar</span>
+        </button>
+
+        <label class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg surface-elevated hover:opacity-85 text-xs transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 accent-magic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5m0 0L7 8m5-5v12" />
+          </svg>
+          <span>Importar</span>
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importProgressJSON(event)" />
+        </label>
+      </div>
+
+      <button onclick="window.print()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg surface-elevated hover:opacity-85 text-xs transition cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+        </svg>
+        <span>Imprimir / Salvar PDF</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       CABEÇALHO COMPACTO MOBILE (< 1024px)
+       ===================================================================== -->
+  <header id="mobile-header" class="lg:hidden sticky top-0 z-30 surface-card border-b border-t-0 border-l-0 border-r-0">
+    <div class="px-4 pt-3 pb-2 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="font-editorial text-xl font-bold leading-tight truncate">Diário das Terras Intermédias</h1>
+        <div class="flex items-center gap-2 text-[11px] text-muted">
+          <span>Guia do Mago</span>
+          <span>•</span>
+          <span id="mobile-progress-text" class="font-mono-tech accent-gold">0%</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleTheme()" class="p-2 rounded-lg surface-elevated cursor-pointer" title="Alternar tema" aria-label="Alternar tema">
+          <svg class="w-4 h-4 accent-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2" />
+          </svg>
+        </button>
+        <button onclick="exportProgressJSON()" class="p-2 rounded-lg surface-elevated cursor-pointer" title="Exportar JSON" aria-label="Exportar JSON">
+          <svg class="w-4 h-4 accent-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+        </button>
+        <label class="p-2 rounded-lg surface-elevated cursor-pointer" title="Importar JSON" aria-label="Importar JSON">
+          <svg class="w-4 h-4 accent-magic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5m0 0L7 8m5-5v12" />
+          </svg>
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importProgressJSON(event)" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Abas roláveis no mobile -->
+    <nav class="flex overflow-x-auto no-scrollbar px-2 border-t border-subtle" aria-label="Navegação mobile">
+      <button onclick="switchTab('rota')" data-tab="rota" class="mobile-tab active whitespace-nowrap px-3.5 py-2.5 text-xs cursor-pointer">Rota</button>
+      <button onclick="switchTab('segredos')" data-tab="segredos" class="mobile-tab whitespace-nowrap px-3.5 py-2.5 text-xs cursor-pointer">Segredos</button>
+      <button onclick="switchTab('loot')" data-tab="loot" class="mobile-tab whitespace-nowrap px-3.5 py-2.5 text-xs cursor-pointer">Zé Lootinho</button>
+      <button onclick="switchTab('mapa')" data-tab="mapa" class="mobile-tab whitespace-nowrap px-3.5 py-2.5 text-xs cursor-pointer">MapGenie</button>
+      <button onclick="switchTab('tatica')" data-tab="tatica" class="mobile-tab whitespace-nowrap px-3.5 py-2.5 text-xs cursor-pointer">Tática Souls</button>
+      <button onclick="switchTab('build')" data-tab="build" class="mobile-tab whitespace-nowrap px-3.5 py-2.5 text-xs cursor-pointer">Build</button>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       CONTEÚDO PRINCIPAL
+       ===================================================================== -->
+  <main class="lg:ml-[260px] min-h-screen px-4 sm:px-8 lg:px-12 py-7 sm:py-10 max-w-6xl">
+
+    <!-- =================================================================== -->
+    <!-- ABA 1: ROTA & PROGRESSO                                             -->
+    <!-- =================================================================== -->
+    <section id="tab-rota" class="tab-section fade-panel space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-subtle">
+        <div>
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] accent-gold">Capítulo I</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Rota &amp; Progresso</h2>
+          <p class="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed">
+            Walkthrough direto ao ponto para começar como Mago sem bater de frente com paredes de dificuldade. Seu progresso fica salvo automaticamente.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <label class="inline-flex items-center gap-2 text-xs text-muted cursor-pointer surface-card px-3.5 py-2 rounded-lg">
+            <input type="checkbox" id="hide-completed-toggle" class="custom-check" style="width:16px;height:16px;" onchange="toggleHideCompleted(this.checked)" />
+            <span>Ocultar concluídos</span>
+          </label>
+          <button onclick="openResetModal()" class="text-xs accent-alert surface-card px-3.5 py-2 rounded-lg hover:opacity-80 transition cursor-pointer">
+            Resetar progresso
+          </button>
+        </div>
+      </div>
+
+      <div id="rota-acts-container" class="space-y-8"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 2: SEGREDOS & DIVERSÃO (CURADORIA DA COMUNIDADE)                -->
+    <!-- =================================================================== -->
+    <section id="tab-segredos" class="tab-section hidden fade-panel space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-subtle">
+        <div>
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] accent-gold">Capítulo II</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Segredos &amp; Diversão</h2>
+          <p class="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed">
+            Momentos memoráveis, chefes cinematográficos, NPCs excêntricos e truques favoritos da comunidade no início do jogo.
+          </p>
+        </div>
+        <div class="surface-card px-4 py-2.5 rounded-lg shrink-0">
+          <span class="text-xs text-muted">Experiências vividas: </span>
+          <span id="secrets-counter" class="font-mono-tech text-sm font-medium accent-done">0 / 12</span>
+        </div>
+      </div>
+
+      <!-- Filtros de Categoria -->
+      <div class="flex flex-wrap gap-2 no-print" id="secrets-filter-bar"></div>
+
+      <!-- Grid de Cards -->
+      <div id="secrets-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: GUIA DO ZÉ LOOTINHO                                          -->
+    <!-- =================================================================== -->
+    <section id="tab-loot" class="tab-section hidden fade-panel space-y-8">
+      <div class="pb-5 border-b border-subtle">
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] accent-gold">Capítulo III</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Guia do Zé Lootinho</h2>
+        <p class="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed">
+          O mapa de Elden Ring tem centenas de itens irrelevantes para Mago. Use esta taxonomia para saber exatamente o que merece desvio de rota e o que pode ignorar sem culpa.
+        </p>
+      </div>
+
+      <!-- Busca e Filtros de Tier -->
+      <div class="flex flex-col md:flex-row gap-3 no-print">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input id="loot-search" type="text" placeholder="Buscar em Português ou Inglês (ex: Golden Seeds, Forja, Talisman, Incantations)..."
+            class="w-full surface-card rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none"
+            style="color: var(--text-primary);" />
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="loot-tier-bar"></div>
+      </div>
+
+      <!-- Decodificador Visual de Brilho e Escaravelhos -->
+      <div class="surface-card rounded-xl p-6 space-y-4">
+        <h3 class="font-editorial text-xl font-bold">Decodificador Visual: Brilhos no Chão &amp; Escaravelhos</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="surface-elevated rounded-lg p-4 space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-stone-200 inline-block"></span>
+              <span class="text-xs font-semibold">Brilho Branco</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">Itens comuns, consumíveis ou Runas Douradas menores. Pegue se estiver no caminho, sem desviar muito.</p>
+          </div>
+          <div class="surface-elevated rounded-lg p-4 space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span>
+              <span class="text-xs font-semibold">Brilho Roxo</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">Equipamento único, Feitiço, Talismã ou Chave de Espada de Pedra. Sempre vale conferir.</p>
+          </div>
+          <div class="surface-elevated rounded-lg p-4 space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--accent-gold);"></span>
+              <span class="text-xs font-semibold">Brilho Dourado</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">Item-chave, Semente Dourada, Lágrima Sagrada ou item lendário. Prioridade máxima.</p>
+          </div>
+          <div class="surface-elevated rounded-lg p-4 space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--accent-magic);"></span>
+              <span class="text-xs font-semibold">Escaravelhos (Scarabs)</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">Vermelho recarrega vida; Azul recarrega mana; Cinza/Brilhante dropa Cinza de Guerra ou Feitiço; Invisível deixa pegadas brilhantes na areia.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Taxonomia -->
+      <div id="loot-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 4: MAPA & MAPGENIE                                              -->
+    <!-- =================================================================== -->
+    <section id="tab-mapa" class="tab-section hidden fade-panel space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-subtle">
+        <div>
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] accent-gold">Capítulo IV</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Mapa &amp; MapGenie</h2>
+          <p class="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed">
+            Use o MapGenie direto aqui sem precisar criar conta: limpe a poluição visual em 30 segundos e acompanhe seus pontos-chave no Mini-Tracker local abaixo.
+          </p>
+        </div>
+        <a href="https://mapgenie.io/elden-ring/maps/the-lands-between" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg surface-card hover:opacity-85 text-xs font-medium accent-gold shrink-0 no-print">
+          <span>Abrir MapGenie em nova aba</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Protocolo de Limpeza (30 segundos) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="surface-card rounded-xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-xl font-bold accent-alert">O que DESLIGAR no MapGenie</h3>
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider text-muted">Clique em HIDE ALL primeiro</span>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">Por padrão o mapa mostra milhares de ícones inúteis. Desligue estes e entenda o porquê:</p>
+          <ul class="space-y-2 text-xs leading-relaxed">
+            <li class="surface-elevated rounded-lg p-3"><strong class="font-mono-tech">Materials:</strong> polui 60% do mapa com plantas e pedras de respawn infinito.</li>
+            <li class="surface-elevated rounded-lg p-3"><strong class="font-mono-tech">Incantations:</strong> magias de Fé (Faith) — irrelevantes para sua build de Inteligência.</li>
+            <li class="surface-elevated rounded-lg p-3"><strong class="font-mono-tech">Consumables:</strong> itens descartáveis comuns que você raramente vai usar como Mago.</li>
+            <li class="surface-elevated rounded-lg p-3"><strong class="font-mono-tech">Spirit Springs:</strong> fontes de salto do cavalo, fáceis de ver a olho nu no jogo.</li>
+          </ul>
+        </div>
+
+        <div class="surface-card rounded-xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-xl font-bold accent-done">O que MANTER LIGADO</h3>
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider text-muted">Essencial do Mago</span>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">Ligue apenas estas 9 categorias na barra esquerda do MapGenie para um mapa limpo e cirúrgico:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="surface-elevated rounded-lg px-3 py-2 flex justify-between"><span class="font-mono-tech accent-gold">Sites of Grace</span><span class="text-muted">Checkpoints</span></div>
+            <div class="surface-elevated rounded-lg px-3 py-2 flex justify-between"><span class="font-mono-tech accent-gold">Golden Seeds</span><span class="text-muted">+Frascos</span></div>
+            <div class="surface-elevated rounded-lg px-3 py-2 flex justify-between"><span class="font-mono-tech accent-gold">Sacred Tears</span><span class="text-muted">+Cura</span></div>
+            <div class="surface-elevated rounded-lg px-3 py-2 flex justify-between"><span class="font-mono-tech accent-magic">Sorceries</span><span class="text-muted">Feitiços</span></div>
+            <div class="surface-elevated rounded-lg px-3 py-2 flex justify-between"><span class="font-mono-tech accent-magic">Memory Stones</span><span class="text-muted">+Slots</span></div>
+            <div class="surface-elevated rounded-lg px-3 py-2 flex justify-between"><span class="font-mono-tech accent-magic">Talismans</span><span class="text-muted">Passivas</span></div>
+            <div class="surface-elevated rounded-lg px-3 py-2 flex justify-between"><span class="font-mono-tech accent-done">Crystal Tears</span><span class="text-muted">Elixir</span></div>
+            <div class="surface-elevated rounded-lg px-3 py-2 flex justify-between"><span class="font-mono-tech">Merchants</span><span class="text-muted">Mercadores</span></div>
+            <div class="surface-elevated rounded-lg px-3 py-2 flex justify-between sm:col-span-2"><span class="font-mono-tech accent-gold">Key Items</span><span class="text-muted">Chaves, Sinos e Pergaminhos</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iframe MapGenie -->
+      <div class="surface-card rounded-xl overflow-hidden no-print">
+        <div class="px-5 py-3 border-b border-subtle flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-medium">Mapa Interativo — The Lands Between (MapGenie)</span>
+          <button onclick="toggleMapHeight()" id="map-height-btn"
+            class="px-3 py-1.5 rounded-lg surface-elevated text-xs accent-gold hover:opacity-85 transition cursor-pointer">
+            Expandir mapa (82vh)
+          </button>
+        </div>
+        <div id="map-iframe-container" class="w-full transition-all duration-300" style="height: 560px;">
+          <iframe
+            src="https://mapgenie.io/elden-ring/maps/the-lands-between?embed=light"
+            class="w-full h-full border-0"
+            loading="lazy"
+            title="MapGenie Elden Ring"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Mini-Tracker Local de 12 Pontos-Chave -->
+      <div class="surface-card rounded-xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-editorial text-2xl font-bold">Mini-Tracker Local: Limgrave &amp; Península</h3>
+            <p class="text-xs text-muted">12 pontos essenciais salvos no seu navegador — acompanhamento plug &amp; play sem depender de login externo.</p>
+          </div>
+          <span id="pins-counter" class="font-mono-tech text-xs accent-done">0 / 12 coletados</span>
+        </div>
+        <div id="local-pins-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 5: TÁTICA SOULS (SEM ÓBVIOS)                                    -->
+    <!-- =================================================================== -->
+    <section id="tab-tatica" class="tab-section hidden fade-panel space-y-8">
+      <div class="pb-5 border-b border-subtle">
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] accent-gold">Capítulo V</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Tática Souls (Sem Óbvios)</h2>
+        <p class="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed">
+          Para quem já domina jogos de ação e estratégia (como LoL e Black Myth: Wukong) e só precisa traduzir as regras específicas da FromSoftware.
+        </p>
+      </div>
+
+      <div id="tactics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 6: BUILD & PLANEJADOR (ASTRÓLOGO)                               -->
+    <!-- =================================================================== -->
+    <section id="tab-build" class="tab-section hidden fade-panel space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-subtle">
+        <div>
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] accent-gold">Capítulo VI</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Build &amp; Planejador (Astrólogo)</h2>
+          <p class="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed">
+            Simule seus atributos a partir da base do Astrólogo (Nível 6), visualize os Soft Caps e receba alertas dinâmicos sobre sua distribuição.
+          </p>
+        </div>
+
+        <div class="surface-card px-5 py-3 rounded-xl flex items-center gap-3 shrink-0">
+          <span class="text-xs text-muted uppercase tracking-wider font-mono-tech">Nível Total</span>
+          <span id="sim-total-level" class="font-editorial text-3xl font-bold accent-gold">6</span>
+        </div>
+      </div>
+
+      <!-- Presets Rápidos -->
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <span class="text-xs text-muted mr-1">Presets:</span>
+        <button onclick="applyPreset('base')" class="px-3.5 py-2 rounded-lg surface-card hover:opacity-85 text-xs transition cursor-pointer">Base (Nível 6)</button>
+        <button onclick="applyPreset('lv25')" class="px-3.5 py-2 rounded-lg surface-card hover:opacity-85 text-xs accent-gold transition cursor-pointer">Nível 25 — Sobrevivência</button>
+        <button onclick="applyPreset('lv50')" class="px-3.5 py-2 rounded-lg surface-card hover:opacity-85 text-xs accent-magic transition cursor-pointer">Nível 50 — Mago Sólido</button>
+        <button onclick="applyPreset('lv80')" class="px-3.5 py-2 rounded-lg surface-card hover:opacity-85 text-xs accent-done transition cursor-pointer">Nível 80 — Poder Total</button>
+      </div>
+
+      <!-- Simulador + Alertas Dinâmicos -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 surface-card rounded-xl p-6 space-y-4" id="stat-sliders-container"></div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Diagnóstico Dinâmico -->
+          <div class="surface-card rounded-xl p-6 space-y-3">
+            <h3 class="font-editorial text-xl font-bold">Diagnóstico da Build</h3>
+            <div id="build-diagnostics" class="space-y-2.5 text-xs leading-relaxed"></div>
+          </div>
+
+          <!-- Loadout de Magias & Elixir -->
+          <div class="surface-card rounded-xl p-6 space-y-4">
+            <h3 class="font-editorial text-xl font-bold">Loadout Inicial Recomendado</h3>
+            <ul class="space-y-2 text-xs leading-relaxed">
+              <li class="surface-elevated rounded-lg p-3"><strong class="accent-magic">Seixo de Pedra Brilhante:</strong> melhor custo-benefício de mana para inimigos comuns.</li>
+              <li class="surface-elevated rounded-lg p-3"><strong class="accent-magic">Funda de Pedra:</strong> dano físico + quebra de postura absurda em chefes (buffada pelo Cajado de Meteorito).</li>
+              <li class="surface-elevated rounded-lg p-3"><strong class="accent-magic">Fatiador Cariano:</strong> espada mágica ultrarrápida para quando o inimigo cola em você.</li>
+              <li class="surface-elevated rounded-lg p-3"><strong class="accent-magic">Arco de Pedra Brilhante:</strong> limpa grupos enfileirados sem desperdiçar mana.</li>
+              <li class="surface-elevated rounded-lg p-3"><strong class="accent-magic">Estilhaço Veloz:</strong> conjura correndo, pulando ou a cavalo para finalizar alvos ágeis.</li>
+            </ul>
+
+            <div class="pt-3 border-t border-subtle">
+              <div class="font-mono-tech text-[11px] uppercase tracking-wider accent-gold mb-1.5">Elixir Magnífico Ideal</div>
+              <p class="text-xs text-muted leading-relaxed">
+                Combine a <strong style="color: var(--text-primary);">Lágrima de Cristal Nó de Inteligência</strong> (+10 INT por 3 minutos, em Liurnia) com a <strong style="color: var(--text-primary);">Lágrima Bolha Opalina</strong> (absorve quase todo o dano do primeiro golpe que você tomar).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST DISCRETO -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE RESET -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="surface-card rounded-xl max-w-md w-full p-6 space-y-4">
+      <h3 class="font-editorial text-2xl font-bold">Resetar progresso da rota?</h3>
+      <p class="text-xs text-muted leading-relaxed">
+        Isso vai desmarcar todos os passos da Rota &amp; Progresso. Suas experiências de Segredos e o Mini-Tracker do mapa continuarão intactos, a menos que você limpe tudo manualmente.
+      </p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-lg surface-elevated text-xs cursor-pointer">Cancelar</button>
+        <button onclick="confirmResetRota()" class="px-4 py-2 rounded-lg text-xs font-medium text-white cursor-pointer" style="background-color: var(--accent-alert);">Confirmar reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: DADOS, ESTADO & INTERAÇÕES
+       ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DADOS DA ROTA (4 ATOS)
+    // -----------------------------------------------------------------------
+    const ROTA_ACTS = [
+      {
+        id: 'ato1',
+        roman: 'Ato I',
+        title: 'Primeiros Passos, Cavalo e Invocações',
+        subtitle: 'Limgrave Oeste • Nível 1–12',
+        steps: [
+          {
+            id: 'r1-1',
+            title: 'Tutorial opcional na Caverna do Conhecimento',
+            region: 'Cemitério Abandonado',
+            note: 'Pule no buraco ao lado do fantasma sentado para testar trava de mira, esquiva e postura sem risco.',
+            nearby: 'Logo ao sair pelo elevador, ative a Graça "O Primeiro Passo".'
+          },
+          {
+            id: 'r1-2',
+            title: 'Conversar com Varré e ignorar o Sentinela da Árvore',
+            region: 'O Primeiro Passo',
+            note: 'Varré explica a Orientação da Graça. O cavaleiro dourado gigante na frente é um teste de paciência — dê a volta pelas árvores à esquerda.',
+            nearby: 'A Igreja de Elleh fica logo adiante, visível pelo telhado em ruínas.'
+          },
+          {
+            id: 'r1-3',
+            title: 'Igreja de Elleh: Mercador Kalé & Kit de Fabricação',
+            region: 'Igreja de Elleh',
+            note: 'Descanse na Graça e compre o Kit de Fabricação (300 runas) com Kalé. A bigorna ao lado permite melhorar armas até +3.',
+            nearby: 'Lembre-se de voltar aqui à noite assim que conseguir o cavalo.'
+          },
+          {
+            id: 'r1-4',
+            title: 'Ruínas do Portão: Mapa de Limgrave Oeste + Cavalo Torrente',
+            region: 'Frente do Portão (Gatefront)',
+            note: 'Descanse na Graça "Frente do Portão" para Melina aparecer, liberar subida de nível e entregar o Apito do Torrente. Pegue o Fragmento de Mapa no pilar no meio do acampamento.',
+            nearby: 'Na estrada ao sul do Portão, perto do Telescópio, há um arbusto que fala (Boc).'
+          },
+          {
+            id: 'r1-5',
+            title: 'Voltar à Igreja de Elleh à noite: Sino + Lobos Solitários',
+            region: 'Igreja de Elleh (Noite)',
+            note: 'Passe o tempo até a noite na Graça e fale com Renna sentada no muro. As Cinzas de Lobos Solitários seguram o aggro dos chefes para você conjurar de longe.',
+            nearby: 'Coloque o Apito do Torrente na Bolsa (Pouch) para chamar o cavalo em 1 segundo.'
+          }
+        ]
+      },
+      {
+        id: 'ato2',
+        roman: 'Ato II',
+        title: 'O Salto de Poder do Mago (Opcional, mas Recomendado)',
+        subtitle: 'Lago de Agheel & Caelid • Corrida sem combate',
+        steps: [
+          {
+            id: 'r2-1',
+            title: 'Ruínas Queimadas pelo Dragão: Baú-armadilha para Caelid',
+            region: 'Lago de Agheel',
+            note: 'Desça na escada com ratos no meio das ruínas e abra o baú no fundo para ser teleportado diretamente para o Túnel de Cristal de Sellia.',
+            nearby: 'O Dragão Voador Agheel patrulha o lago ao lado — ótimo chefe a cavalo quando estiver mais forte.'
+          },
+          {
+            id: 'r2-2',
+            title: 'Escapar do Túnel de Cristal de Sellia sem lutar',
+            region: 'Caelid (Túnel de Sellia)',
+            note: 'Apenas corra para fora da cabana de madeira, desça a rampa à direita até a saída da caverna e sente na Graça para destravar a viagem rápida.',
+            nearby: 'Não tente enfrentar os mineiros agora; volte aqui bem mais tarde.'
+          },
+          {
+            id: 'r2-3',
+            title: 'Ruínas da Rua dos Sábios: Cajado de Meteorito + Funda de Pedra',
+            region: 'Pântano de Aeonia (Caelid)',
+            note: 'Monte no Torrente (imune ao veneno do pântano) e siga para oeste. Cajado de Meteorito (exige 18 INT) fica na torre sul; magia Funda de Pedra no baú do porão norte. Volte para Limgrave via mapa.',
+            nearby: 'Esse cajado já vem com escala S em INT e carrega toda a primeira metade do jogo.'
+          },
+          {
+            id: 'r2-4',
+            title: 'Ruínas do Ponto de Parada: Liberar Feiticeira Sellen',
+            region: 'Leste do Lago de Agheel',
+            note: 'Desça no porão, derrote o Cabeça de Abóbora usando seus Lobos e converse com Sellen atrás da porta para liberar sua primeira professora de feitiçaria.',
+            nearby: 'Mais a leste em Mistwood você ouve o uivo de Blaidd e encontra o Elevador do Rio Siofra.'
+          },
+          {
+            id: 'r2-5',
+            title: 'Pergaminho da Casa Real & Comprar Fatiador Cariano',
+            region: 'Sul do Lago de Agheel',
+            note: 'Pegue o Pergaminho no topo da ruína pequena a leste da Graça "Sul do Lago de Agheel", entregue para Sellen e compre o Fatiador Cariano.',
+            nearby: 'Fatiador Cariano é sua melhor resposta rápida quando inimigos colam em você.'
+          }
+        ]
+      },
+      {
+        id: 'ato3',
+        roman: 'Ato III',
+        title: 'Península das Lágrimas (Treino & Upgrades)',
+        subtitle: 'Sul de Limgrave • Nível 15–30',
+        steps: [
+          {
+            id: 'r3-1',
+            title: 'Atravessar a Ponte do Sacrifício e coletar 3 Lágrimas Sagradas',
+            region: 'Península das Lágrimas',
+            note: 'Visite as 3 igrejas da Península para turbinar a quantidade de vida e mana que cada frasco recupera.',
+            nearby: 'Você vai avistar um Mausoléu Ambulante gigante com sino perto do centro da região.'
+          },
+          {
+            id: 'r3-2',
+            title: 'Comprar a Lanterna de Cintura no Mercador Isolado',
+            region: 'Costa Oeste da Península',
+            note: 'Custa 1.800 runas e ilumina cavernas inteiras sem ocupar sua mão de cajado ou espada.',
+            nearby: 'Pegue o Fragmento de Mapa da Península na estrada principal perto do Castelo Morne.'
+          },
+          {
+            id: 'r3-3',
+            title: 'Torre do Retorno: Baú-armadilha & Talismã do Orvalho Abençoado',
+            region: 'Sudoeste da Península',
+            note: 'O baú no topo teleporta você para a Ponte Divina em Leyndell. Pegue o talismã que regenera HP passivamente no baú à direita do golem e volte via mapa.',
+            nearby: 'Abra o mapa enquanto estiver na Ponte Divina para sentir a escala real do mundo.'
+          },
+          {
+            id: 'r3-4',
+            title: 'Explorar o Castelo Morne (Treino de Chefe)',
+            region: 'Extremo Sul da Península',
+            note: 'Excelente masmorra introdutória para praticar esquiva, uso de invocações e quebra de postura com Funda de Pedra contra o Bastardo Leonino.',
+            nearby: 'Na Torre de Oridys (leste da Península) há uma Pedra da Memória (+1 slot de magia).'
+          }
+        ]
+      },
+      {
+        id: 'ato4',
+        roman: 'Ato IV',
+        title: 'Castelo Tempesvéu & Transição para Liurnia',
+        subtitle: 'Noroeste de Limgrave • Nível 30–40',
+        steps: [
+          {
+            id: 'r4-1',
+            title: 'Pegar a Algema de Margit com Patches',
+            region: 'Caverna de Murkwater',
+            note: 'Quando a vida de Patches cair pela metade, PARE DE BATER. Poupe-o, recarregue a área e compre a Algema de Margit (5.000 runas) para prender o chefe no chão.',
+            nearby: 'Caverna fica no rio que sobe ao norte do Lago de Agheel.'
+          },
+          {
+            id: 'r4-2',
+            title: 'Derrotar Margit, o Agouro Caído',
+            region: 'Entrada do Castelo Tempesvéu',
+            note: 'Invoque o NPC Feiticeiro Rogier (sinal dourado antes da névoa) + seus Lobos, use a Algema se comprou e ataque de longe com Funda de Pedra.',
+            nearby: 'Descansar na Graça libera o convite da Melina para a Mesa-Redonda.'
+          },
+          {
+            id: 'r4-3',
+            title: 'Explorar Castelo Tempesvéu e derrotar Godrick, o Enxertado',
+            region: 'Castelo Tempesvéu',
+            note: 'O caminho lateral pela abertura na muralha é muito mais seguro que o portão principal. Derrotar Godrick rende sua primeira Grande Runa.',
+            nearby: 'Na Mesa-Redonda, converse com Roderika e o Ferreiro Hewg para liberar upgrades de invocações.'
+          },
+          {
+            id: 'r4-4',
+            title: 'Abrir a vista de Liurnia dos Lagos',
+            region: 'Norte de Tempesvéu',
+            note: 'Atravesse a sala do trono atrás da arena de Godrick para contemplar Liurnia — o verdadeiro território dos magos e lar da Academia de Raya Lucaria.',
+            nearby: 'A partir daqui, o jogo se abre de vez e você já domina todas as bases.'
+          }
+        ]
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. DADOS: SEGREDOS & DIVERSÃO (12 ITENS DA COMUNIDADE)
+    // -----------------------------------------------------------------------
+    const SECRETS_DATA = [
+      {
+        id: 'sec-1',
+        category: 'De Cair o Queixo',
+        title: 'O Elevador do Rio Siofra',
+        where: 'Poço do Rio Siofra (Floresta de Mistwood)',
+        desc: 'Uma descida de quase 1 minuto sem tela de carregamento que revela um céu estrelado subterrâneo inteiro. Dica: olhe para a frente durante a descida.'
+      },
+      {
+        id: 'sec-2',
+        category: 'Chefes Divertidos',
+        title: 'Espírito Ancestral',
+        where: 'Rio Siofra (Subterrâneo)',
+        desc: 'Luta justa, ritmo claro, trilha sonora orquestral e estética mítica que agrada muito quem curte combates cinematográficos como em Black Myth: Wukong. Acenda os 8 braseiros e toque na carcaça gigante.'
+      },
+      {
+        id: 'sec-3',
+        category: 'Easter Eggs & NPCs',
+        title: 'Blaidd, o Meio-Lobo & a Caçada em Dupla',
+        where: 'Ruínas de Mistwood → Cárcere Perpétuo',
+        desc: 'Ao ouvir um uivo nas ruínas da floresta, volte ao Mercador Kalé para pegar o gesto "Estalar os Dedos". Use-o nas ruínas, conheça Blaidd e invoque-o para lutar ao seu lado contra Darriwil.'
+      },
+      {
+        id: 'sec-4',
+        category: 'Easter Eggs & NPCs',
+        title: 'Patches, o Trapaceiro',
+        where: 'Caverna de Murkwater (Rio ao norte do Lago)',
+        desc: 'Easter egg clássico presente em quase todos os jogos da FromSoftware. Quando a vida dele cair pela metade, ele vai implorar — PARE DE BATER. Ele vira mercador e vende a Algema de Margit.'
+      },
+      {
+        id: 'sec-5',
+        category: 'De Cair o Queixo',
+        title: 'A Armadilha da Torre do Retorno',
+        where: 'Sudoeste da Península das Lágrimas',
+        desc: 'O baú no topo te teleporta para a Ponte Divina em Leyndell (a Capital Dourada). Abra o mapa lá para sentir a escala absurda do jogo e pegue o Talismã do Orvalho Abençoado à direita do golem.'
+      },
+      {
+        id: 'sec-6',
+        category: 'Easter Eggs & NPCs',
+        title: 'Alexander, o Pote Guerreiro',
+        where: 'Norte de Limgrave (perto da Ponte dos Santos)',
+        desc: 'Você vai ouvir alguém gritando por socorro. É um pote gigante preso no chão — bata forte nas costas dele até ele sair voando. Um dos NPCs mais queridos do jogo.'
+      },
+      {
+        id: 'sec-7',
+        category: 'Easter Eggs & NPCs',
+        title: 'Boc, o Arbusto Falante',
+        where: 'Estrada ao sul do Portão (perto do Telescópio)',
+        desc: 'Uma voz chama você do nada. Bata ou role na árvore/arbusto que parece diferente dos outros para libertar Boc, o alfaiate.'
+      },
+      {
+        id: 'sec-8',
+        category: 'Itens Geniais',
+        title: 'Lanterna de Cintura',
+        where: 'Mercador Isolado (Costa oeste da Península)',
+        desc: 'Custa apenas 1.800 runas e ilumina cavernas inteiras presa na sua cintura, liberando sua mão para manter o cajado e a espada/escudo equipados.'
+      },
+      {
+        id: 'sec-9',
+        category: 'Chefes Divertidos',
+        title: 'Dragão Voador Agheel',
+        where: 'Lago de Agheel (Limgrave)',
+        desc: 'Luta épica a cavalo contra um dragão clássico. Como mago montado no Torrente, você consegue circular e acertar a cabeça dele com Funda de Pedra — muito satisfatório quando ele cai atordoado.'
+      },
+      {
+        id: 'sec-10',
+        category: 'De Cair o Queixo',
+        title: 'Mausoléus Ambulantes',
+        where: 'Península das Lágrimas (e outras regiões)',
+        desc: 'Aquela estrutura gigante com pernas e um sino estrondoso. Limpe as manchas brancas (cracas) nas patas dela para que ela sente no chão — lá dentro você pode duplicar a Lembrança de um chefe principal.'
+      },
+      {
+        id: 'sec-11',
+        category: 'Truques da Comunidade',
+        title: 'Senhas de Grupo para +5% de Runas',
+        where: 'Menu Multiplayer → Senhas de Grupo',
+        desc: 'Coloque códigos populares como SEEKERS ou FEXTRA em "Senhas de Grupo". Sempre que alguém da comunidade derrotar um chefe principal, você ganha automaticamente +5% de runas (sem alterar seu jogo solo).'
+      },
+      {
+        id: 'sec-12',
+        category: 'Truques da Comunidade',
+        title: 'Matar Esqueletos de Vez',
+        where: 'Qualquer Catacumba ou Cemitério',
+        desc: 'Quando um esqueleto cai e começa a brilhar em azul para reviver, você não precisa gastar mana — basta rolar por cima dele ou dar um toque leve com a espada para destruí-lo de vez.'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. DADOS: TAXONOMIA DO ZÉ LOOTINHO
+    // -----------------------------------------------------------------------
+    const LOOT_TAXONOMY = [
+      { tier: 'S', name: 'Sementes Douradas', en: 'Golden Seeds', desc: 'Aumentam a quantidade total de Frascos de Vida/Mana. Sempre aos pés de pequenas árvores douradas brilhantes.' },
+      { tier: 'S', name: 'Lágrimas Sagradas', en: 'Sacred Tears', desc: 'Aumentam a potência de cura/mana de cada frasco. Encontradas nos altares das Igrejas de Marika.' },
+      { tier: 'S', name: 'Pedras da Memória', en: 'Memory Stones', desc: 'Adicionam +1 slot permanente de magia. Encontradas principalmente em Torres de Pedra Brilhante (Rises).' },
+      { tier: 'S', name: 'Pedras de Forja e Sombrias', en: 'Smithing / Somber Stones', desc: 'Melhoram suas armas e cajados. No início, o upgrade da arma dá muito mais dano que subir atributos.' },
+      { tier: 'S', name: 'Fragmentos de Mapa', en: 'Map Fragments', desc: 'Revelam o desenho real de cada região. Vá sempre no ícone de obelisco ao entrar em área nova.' },
+      { tier: 'S', name: 'Sinos de Mercador', en: 'Bell Bearings', desc: 'Entregue na Mesa-Redonda para comprar Pedras de Forja e Lírios infinitamente sem precisar farmar.' },
+      { tier: 'S', name: 'Elixir Magnífico & Lágrimas de Cristal', en: 'Wondrous Physick / Crystal Tears', desc: 'Poção customizável que recarrega em toda Graça (ex: +10 INT, Mana Infinita, Bolha de Defesa).' },
+
+      { tier: 'A', name: 'Feitiços e Pergaminhos', en: 'Sorceries / Scrolls', desc: 'Expansão direta do seu arsenal. Entregue pergaminhos para Sellen ou para o Papa Tartaruga (Miriel).' },
+      { tier: 'A', name: 'Cajados', en: 'Staves', desc: 'Seu catalisador principal. Fique atento à escala em Inteligência e aos bônus passivos de escola.' },
+      { tier: 'A', name: 'Talismãs', en: 'Talismans', desc: 'Passivas poderosas: velocidade de conjuração, mais dano mágico, regeneração ou defesa.' },
+      { tier: 'A', name: 'Cinzas de Espírito & Lírios do Vale', en: 'Spirit Ashes / Glovewort', desc: 'Suas invocações e as flores de catacumbas usadas para upá-las na Mesa-Redonda.' },
+      { tier: 'A', name: 'Chaves de Espada de Pedra', en: 'Stonesword Keys', desc: 'Abrem névoas brancas em estátuas de gárgula — quase sempre guardam talismãs ou magias raras.' },
+
+      { tier: 'B', name: 'Runas Douradas', en: 'Golden Runes', desc: 'Seu cofre seguro no inventário: você não perde ao morrer. Use apenas quando faltar pouco para upar.' },
+      { tier: 'B', name: 'Armas com Escala em Inteligência', en: 'INT Scaling Weapons', desc: 'Ótimas como arma secundária corpo a corpo para economizar mana na exploração.' },
+      { tier: 'B', name: 'Cinzas de Guerra Mágicas', en: 'Magic Ashes of War', desc: 'Permitem colocar afinidade Mágica em armas comuns para escalar com sua Inteligência.' },
+      { tier: 'B', name: 'Livros de Receitas', en: 'Cookbooks', desc: 'Liberam receitas úteis como Bolus para curar veneno ou Podridão Escarlate.' },
+
+      { tier: 'C', name: 'Flores, Cogumelos e Materiais Comuns', en: 'Crafting Materials', desc: 'Nascem infinitamente no chão e poluem o mapa. Ignore sem culpa.' },
+      { tier: 'C', name: 'Flechas e Virotes Comuns', en: 'Arrows / Bolts', desc: 'Desnecessários quando você tem Seixo de Pedra Brilhante e Estilhaço Veloz.' },
+      { tier: 'C', name: 'Encantamentos de Fé', en: 'Incantations', desc: 'Exigem atributo Fé e Selo Sagrado — não escalam com sua build de Inteligência.' },
+      { tier: 'C', name: 'Armaduras Pesadas Demais', en: 'Heavy Armor', desc: 'Jogam você acima de 69.9% de carga (Heavy Load) e estragam sua esquiva.' }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 4. DADOS: MINI-TRACKER LOCAL (12 PONTOS-CHAVE)
+    // -----------------------------------------------------------------------
+    const LOCAL_PINS = [
+      { id: 'pin-1', name: 'Kit de Fabricação (Igreja de Elleh)', region: 'Limgrave Oeste' },
+      { id: 'pin-2', name: 'Fragmento de Mapa (Ruínas do Portão)', region: 'Limgrave Oeste' },
+      { id: 'pin-3', name: 'Apito do Torrente (Graça Frente do Portão)', region: 'Limgrave Oeste' },
+      { id: 'pin-4', name: 'Sino + Lobos Solitários (Elleh à noite)', region: 'Limgrave Oeste' },
+      { id: 'pin-5', name: 'Cajado de Meteorito (Rua dos Sábios)', region: 'Caelid' },
+      { id: 'pin-6', name: 'Magia Funda de Pedra (Rua dos Sábios)', region: 'Caelid' },
+      { id: 'pin-7', name: 'Feiticeira Sellen (Ponto de Parada)', region: 'Limgrave' },
+      { id: 'pin-8', name: 'Pergaminho da Casa Real → Fatiador Cariano', region: 'Sul do Lago' },
+      { id: 'pin-9', name: 'Elixir Magnífico (3ª Igreja de Marika)', region: 'Limgrave Leste' },
+      { id: 'pin-10', name: 'Lanterna de Cintura (Mercador Isolado)', region: 'Península Oeste' },
+      { id: 'pin-11', name: 'Talismã Orvalho Abençoado (Torre do Retorno)', region: 'Península Sul' },
+      { id: 'pin-12', name: 'Algema de Margit (Patches / Murkwater)', region: 'Rio de Limgrave' }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 5. DADOS: TÁTICA SOULS (6 CARDS)
+    // -----------------------------------------------------------------------
+    const TACTICS_DATA = [
+      {
+        tag: 'Mobilidade',
+        title: 'I-Frames & Carga de Equipamento (< 70%)',
+        text: 'Sua rolada concede invencibilidade por uma fração de segundo (I-Frames). Em vez de rolar para trás (onde a hitbox do golpe ainda te alcança), role PARA DENTRO do ataque. Nunca passe de 69.9% de carga (Heavy Load), senão sua rolada perde velocidade e I-Frames.'
+      },
+      {
+        tag: 'Controle',
+        title: 'Input Queueing (Fila de Comandos)',
+        text: 'Diferente de jogos onde spammar botão cancela animações, Elden Ring guarda o comando na fila e executa depois. Se você apertar esquiva 3 vezes seguidas durante um golpe, vai rolar atrasado e tomar o próximo ataque. Aperte no timing exato.'
+      },
+      {
+        tag: 'Combate',
+        title: 'Quebra de Postura (Stagger)',
+        text: 'Chefes possuem uma barra invisível de postura (similar ao atordoamento em jogos de ação como Wukong). Funda de Pedra causa altíssimo dano de postura: 2 ou 3 casts seguidos costumam derrubar o chefe de joelhos para dano livre.'
+      },
+      {
+        tag: 'Segurança',
+        title: 'Truque do Quit-Out nas Runas',
+        text: 'Morreu dentro de uma sala de chefe com muitas runas e quer sair de lá? Entre na névoa, pegue suas runas no chão, abra o menu e clique em "Sair do Jogo" (Quit Game). Ao carregar o save, você reaparece seguro DO LADO DE FORA da névoa com todas as runas salvas.'
+      },
+      {
+        tag: 'Progressão',
+        title: 'Escala de Armas & Soft Caps',
+        text: 'As letras S, A, B, C, D, E indicam quanto a arma ganha de bônus pelo atributo (S é o máximo). Respeite os Soft Caps: subir Inteligência além de 80 ou Vitalidade além de 60 traz retorno muito baixo por ponto investido.'
+      },
+      {
+        tag: 'Recurso',
+        title: 'Economia de Mana na Exploração',
+        text: 'Deixe o cajado na mão esquerda e uma espada simples na mão direita. Use a espada para finalizar inimigos fracos pelo caminho e guarde seus frascos azuis (PF) para grupos perigosos e chefes.'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 6. DADOS: PLANEJADOR DE BUILD (ASTRÓLOGO BASE NÍVEL 6)
+    // -----------------------------------------------------------------------
+    const ASTROLOGER_BASE = {
+      vig: 9, mnd: 15, end: 9, str: 8, dex: 12, int: 16, fth: 7, arc: 9
+    };
+
+    const STAT_META = [
+      { key: 'vig', name: 'Vitalidade (VIG)', soft1: 40, soft2: 60, max: 99, color: 'var(--accent-alert)' },
+      { key: 'mnd', name: 'Mente (MND)', soft1: 25, soft2: 38, max: 99, color: 'var(--accent-magic)' },
+      { key: 'end', name: 'Fortitude (END)', soft1: 25, soft2: 50, max: 99, color: 'var(--accent-done)' },
+      { key: 'str', name: 'Força (STR)', soft1: 20, soft2: 55, max: 99, color: 'var(--text-secondary)' },
+      { key: 'dex', name: 'Destreza (DEX)', soft1: 20, soft2: 55, max: 99, color: 'var(--text-secondary)' },
+      { key: 'int', name: 'Inteligência (INT)', soft1: 60, soft2: 80, max: 99, color: 'var(--accent-gold)' },
+      { key: 'fth', name: 'Fé (FTH)', soft1: 20, soft2: 50, max: 99, color: 'var(--text-secondary)' },
+      { key: 'arc', name: 'Arcano (ARC)', soft1: 20, soft2: 50, max: 99, color: 'var(--text-secondary)' }
+    ];
+
+    const BUILD_PRESETS = {
+      base: { ...ASTROLOGER_BASE },
+      lv25: { vig: 20, mnd: 18, end: 10, str: 8, dex: 12, int: 20, fth: 7, arc: 9 },
+      lv50: { vig: 30, mnd: 22, end: 14, str: 10, dex: 12, int: 31, fth: 7, arc: 9 },
+      lv80: { vig: 40, mnd: 28, end: 18, str: 12, dex: 14, int: 47, fth: 7, arc: 9 }
+    };
+
+    // -----------------------------------------------------------------------
+    // ESTADO GLOBAL & PERSISTÊNCIA
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'diario_terras_intermedias_v1';
+
+    let state = {
+      theme: 'dark',
+      activeTab: 'rota',
+      hideCompleted: false,
+      completedSteps: [],
+      livedSecrets: [],
+      collectedPins: [],
+      secretsFilter: 'Todos',
+      lootTierFilter: 'all',
+      stats: { ...ASTROLOGER_BASE }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            stats: { ...ASTROLOGER_BASE, ...(parsed.stats || {}) }
+          };
+        }
+      } catch (e) {
+        // Ignora erro de storage
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignora erro de storage
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // TEMA & NAVEGAÇÃO
+    // -----------------------------------------------------------------------
+    function applyTheme() {
+      if (state.theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+      showToast(state.theme === 'light' ? 'Tema Pergaminho Diurno ativado.' : 'Tema Noite de Limgrave ativado.');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item, .mobile-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -----------------------------------------------------------------------
+    // TOAST DE FEEDBACK
+    // -----------------------------------------------------------------------
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto surface-card px-4 py-2.5 rounded-lg text-xs font-medium fade-panel';
+      el.style.borderColor = 'var(--accent-gold)';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER: ABA 1 — ROTA & PROGRESSO
+    // -----------------------------------------------------------------------
+    function updateGlobalProgress() {
+      const total = ROTA_ACTS.reduce((acc, a) => acc + a.steps.length, 0);
+      const done = state.completedSteps.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('sidebar-progress-text').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+      document.getElementById('mobile-progress-text').textContent = `${pct}% (${done}/${total})`;
+    }
+
+    function toggleStep(stepId) {
+      if (state.completedSteps.includes(stepId)) {
+        state.completedSteps = state.completedSteps.filter(id => id !== stepId);
+      } else {
+        state.completedSteps.push(stepId);
+      }
+      saveState();
+      updateGlobalProgress();
+      renderRota();
+    }
+
+    function toggleHideCompleted(checked) {
+      state.hideCompleted = checked;
+      saveState();
+      renderRota();
+    }
+
+    function renderRota() {
+      document.getElementById('hide-completed-toggle').checked = state.hideCompleted;
+      const container = document.getElementById('rota-acts-container');
+      container.innerHTML = '';
+
+      ROTA_ACTS.forEach(act => {
+        const doneInAct = act.steps.filter(s => state.completedSteps.includes(s.id)).length;
+        const pctAct = Math.round((doneInAct / act.steps.length) * 100);
+        const visibleSteps = state.hideCompleted
+          ? act.steps.filter(s => !state.completedSteps.includes(s.id))
+          : act.steps;
+
+        if (state.hideCompleted && visibleSteps.length === 0) return;
+
+        const block = document.createElement('div');
+        block.className = 'space-y-4';
+
+        block.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="font-mono-tech text-[11px] uppercase tracking-wider accent-gold">${act.roman} • ${act.subtitle}</span>
+              <h3 class="font-editorial text-2xl font-bold mt-0.5">${act.title}</h3>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="w-24 h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-elevated);">
+                <div class="h-full transition-all duration-300" style="width: ${pctAct}%; background-color: var(--accent-done);"></div>
+              </div>
+              <span class="font-mono-tech text-xs text-muted">${doneInAct}/${act.steps.length}</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${visibleSteps.map(step => {
+              const checked = state.completedSteps.includes(step.id);
+              return `
+                <label class="surface-card rounded-xl p-5 flex items-start gap-4 cursor-pointer transition ${checked ? 'opacity-60' : ''}">
+                  <input type="checkbox" class="custom-check mt-0.5" ${checked ? 'checked' : ''} onchange="toggleStep('${step.id}')" />
+                  <div class="flex-1 min-w-0 space-y-2">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <span class="font-medium text-sm sm:text-base ${checked ? 'line-through text-muted' : ''}">${step.title}</span>
+                      <span class="font-mono-tech text-[11px] text-muted">${step.region}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">${step.note}</p>
+                    <div class="text-xs pt-1 border-t border-subtle flex items-start gap-1.5">
+                      <span class="font-mono-tech text-[10px] uppercase tracking-wider accent-magic shrink-0 mt-0.5">Por perto:</span>
+                      <span class="text-muted">${step.nearby}</span>
+                    </div>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+        container.appendChild(block);
+      });
+
+      if (container.innerHTML === '') {
+        container.innerHTML = `
+          <div class="surface-card rounded-xl p-10 text-center space-y-2">
+            <h3 class="font-editorial text-2xl font-bold accent-done">Todos os passos concluídos</h3>
+            <p class="text-xs text-muted">Desmarque "Ocultar concluídos" para revisar sua jornada.</p>
+          </div>
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER: ABA 2 — SEGREDOS & DIVERSÃO
+    // -----------------------------------------------------------------------
+    const SECRET_CATEGORIES = ['Todos', 'De Cair o Queixo', 'Chefes Divertidos', 'Easter Eggs & NPCs', 'Itens Geniais', 'Truques da Comunidade'];
+
+    function setSecretsFilter(cat) {
+      state.secretsFilter = cat;
+      saveState();
+      renderSecrets();
+    }
+
+    function toggleSecretLived(id) {
+      if (state.livedSecrets.includes(id)) {
+        state.livedSecrets = state.livedSecrets.filter(s => s !== id);
+      } else {
+        state.livedSecrets.push(id);
+      }
+      saveState();
+      renderSecrets();
+    }
+
+    function renderSecrets() {
+      document.getElementById('secrets-counter').textContent = `${state.livedSecrets.length} / ${SECRETS_DATA.length}`;
+
+      const filterBar = document.getElementById('secrets-filter-bar');
+      filterBar.innerHTML = SECRET_CATEGORIES.map(cat => {
+        const active = state.secretsFilter === cat;
+        return `
+          <button onclick="setSecretsFilter('${cat}')"
+            class="px-3.5 py-1.5 rounded-lg text-xs transition cursor-pointer ${active ? 'font-medium' : 'surface-card text-muted hover:opacity-85'}"
+            style="${active ? 'background-color: var(--accent-gold); color: #12110F;' : ''}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const grid = document.getElementById('secrets-grid');
+      const items = state.secretsFilter === 'Todos'
+        ? SECRETS_DATA
+        : SECRETS_DATA.filter(s => s.category === state.secretsFilter);
+
+      grid.innerHTML = items.map(item => {
+        const lived = state.livedSecrets.includes(item.id);
+        return `
+          <article class="surface-card rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-tech text-[10px] uppercase tracking-wider accent-magic">${item.category}</span>
+                <span class="font-mono-tech text-[10px] text-muted">${item.where}</span>
+              </div>
+              <h3 class="font-editorial text-2xl font-bold leading-snug">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="pt-3 border-t border-subtle flex justify-end">
+              <button onclick="toggleSecretLived('${item.id}')"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${lived ? 'accent-done surface-elevated' : 'surface-elevated text-muted hover:opacity-85'}"
+                style="${lived ? 'border-color: var(--accent-done);' : ''}">
+                ${lived ? 'Vivido' : 'Marcar como vivido'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER: ABA 3 — GUIA DO ZÉ LOOTINHO
+    // -----------------------------------------------------------------------
+    const LOOT_TIERS = [
+      { id: 'all', label: 'Todos' },
+      { id: 'S', label: 'Tier S' },
+      { id: 'A', label: 'Tier A' },
+      { id: 'B', label: 'Tier B' },
+      { id: 'C', label: 'Tier C (Ignorar)' }
+    ];
+
+    function setLootTier(tier) {
+      state.lootTierFilter = tier;
+      saveState();
+      renderLoot();
+    }
+
+    function renderLoot() {
+      const bar = document.getElementById('loot-tier-bar');
+      bar.innerHTML = LOOT_TIERS.map(t => {
+        const active = state.lootTierFilter === t.id;
+        return `
+          <button onclick="setLootTier('${t.id}')"
+            class="px-3 py-2 rounded-lg text-xs transition cursor-pointer ${active ? 'font-medium' : 'surface-card text-muted'}"
+            style="${active ? 'background-color: var(--accent-gold); color: #12110F;' : ''}">
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+
+      const q = (document.getElementById('loot-search').value || '').trim().toLowerCase();
+      const filtered = LOOT_TAXONOMY.filter(item => {
+        if (state.lootTierFilter !== 'all' && item.tier !== state.lootTierFilter) return false;
+        if (!q) return true;
+        return item.name.toLowerCase().includes(q) || item.en.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+      });
+
+      const tierColor = {
+        S: 'var(--accent-gold)',
+        A: 'var(--accent-magic)',
+        B: 'var(--accent-done)',
+        C: 'var(--accent-alert)'
+      };
+      const tierLabel = {
+        S: 'Tier S — Prioridade Absoluta',
+        A: 'Tier A — Essencial para Mago',
+        B: 'Tier B — Situacional',
+        C: 'Tier C — Pode Ignorar sem Culpa'
+      };
+
+      const grid = document.getElementById('loot-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-xl p-8 text-center text-sm text-muted">Nenhum item encontrado para "${q}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="surface-card rounded-xl p-5 space-y-2">
+          <div class="font-mono-tech text-[10px] uppercase tracking-wider" style="color: ${tierColor[item.tier]};">${tierLabel[item.tier]}</div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="font-editorial text-xl font-bold">${item.name}</h4>
+            <span class="font-mono-tech text-[11px] text-muted">${item.en}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER: ABA 4 — MAPA & MINI-TRACKER LOCAL
+    // -----------------------------------------------------------------------
+    let mapExpanded = false;
+    function toggleMapHeight() {
+      mapExpanded = !mapExpanded;
+      const box = document.getElementById('map-iframe-container');
+      const btn = document.getElementById('map-height-btn');
+      box.style.height = mapExpanded ? '82vh' : '560px';
+      btn.textContent = mapExpanded ? 'Altura padrão (560px)' : 'Expandir mapa (82vh)';
+    }
+
+    function toggleLocalPin(id) {
+      if (state.collectedPins.includes(id)) {
+        state.collectedPins = state.collectedPins.filter(p => p !== id);
+      } else {
+        state.collectedPins.push(id);
+      }
+      saveState();
+      renderLocalPins();
+    }
+
+    function renderLocalPins() {
+      document.getElementById('pins-counter').textContent = `${state.collectedPins.length} / ${LOCAL_PINS.length} coletados`;
+      const grid = document.getElementById('local-pins-grid');
+      grid.innerHTML = LOCAL_PINS.map(pin => {
+        const done = state.collectedPins.includes(pin.id);
+        return `
+          <label class="surface-elevated rounded-lg p-3.5 flex items-start gap-3 cursor-pointer transition ${done ? 'opacity-60' : ''}">
+            <input type="checkbox" class="custom-check mt-0.5" ${done ? 'checked' : ''} onchange="toggleLocalPin('${pin.id}')" />
+            <div class="min-w-0">
+              <div class="text-xs font-medium leading-snug ${done ? 'line-through text-muted' : ''}">${pin.name}</div>
+              <div class="font-mono-tech text-[10px] text-muted mt-0.5">${pin.region}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER: ABA 5 — TÁTICA SOULS
+    // -----------------------------------------------------------------------
+    function renderTactics() {
+      const grid = document.getElementById('tactics-grid');
+      grid.innerHTML = TACTICS_DATA.map(t => `
+        <article class="surface-card rounded-xl p-6 space-y-2.5">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider accent-gold">${t.tag}</span>
+          <h3 class="font-editorial text-2xl font-bold">${t.title}</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">${t.text}</p>
+        </article>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER: ABA 6 — BUILD & PLANEJADOR INTERATIVO
+    // -----------------------------------------------------------------------
+    function calcLevel(stats) {
+      const baseSum = Object.values(ASTROLOGER_BASE).reduce((a, b) => a + b, 0);
+      const curSum = Object.values(stats).reduce((a, b) => a + b, 0);
+      return 6 + (curSum - baseSum);
+    }
+
+    function updateStat(key, newVal) {
+      const minVal = ASTROLOGER_BASE[key];
+      const clamped = Math.max(minVal, Math.min(99, parseInt(newVal, 10) || minVal));
+      state.stats[key] = clamped;
+      saveState();
+      renderBuildPlanner();
+    }
+
+    function applyPreset(presetKey) {
+      state.stats = { ...BUILD_PRESETS[presetKey] };
+      saveState();
+      renderBuildPlanner();
+      showToast('Preset de atributos aplicado.');
+    }
+
+    function renderBuildPlanner() {
+      const lv = calcLevel(state.stats);
+      document.getElementById('sim-total-level').textContent = lv;
+
+      const container = document.getElementById('stat-sliders-container');
+      container.innerHTML = STAT_META.map(meta => {
+        const val = state.stats[meta.key];
+        const minVal = ASTROLOGER_BASE[meta.key];
+        const pct = Math.min(100, Math.round((val / 80) * 100));
+        return `
+          <div class="space-y-2 pb-3 border-b border-subtle last:border-b-0 last:pb-0">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-sm font-medium">${meta.name}</span>
+                <span class="font-mono-tech text-[10px] text-muted ml-2">Soft caps: ${meta.soft1} / ${meta.soft2}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="updateStat('${meta.key}', ${val - 1})" class="w-7 h-7 rounded surface-elevated text-sm cursor-pointer" ${val <= minVal ? 'disabled style="opacity:0.4"' : ''}>-</button>
+                <span class="font-mono-tech text-sm font-medium w-8 text-center">${val}</span>
+                <button onclick="updateStat('${meta.key}', ${val + 1})" class="w-7 h-7 rounded surface-elevated text-sm cursor-pointer">+</button>
+              </div>
+            </div>
+            <input type="range" min="${minVal}" max="99" value="${val}" oninput="updateStat('${meta.key}', this.value)" />
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background-color: var(--bg-main);">
+              <div class="h-full transition-all duration-200" style="width: ${pct}%; background-color: ${meta.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Diagnósticos dinâmicos
+      const notes = [];
+      const { vig, mnd, int, fth } = state.stats;
+
+      if (int < 18) {
+        notes.push({ color: 'var(--accent-alert)', text: 'Inteligência abaixo de 18: você ainda não consegue equipar o Cajado de Meteorito (exige 18 INT).' });
+      } else if (int >= 18 && int < 60) {
+        notes.push({ color: 'var(--accent-done)', text: 'Cajado de Meteorito liberado. Continue subindo Inteligência gradualmente até o primeiro Soft Cap (60).' });
+      } else if (int > 80) {
+        notes.push({ color: 'var(--accent-gold)', text: 'Inteligência acima de 80: retorno muito baixo por ponto. Invista o excesso em Vitalidade ou Mente.' });
+      } else {
+        notes.push({ color: 'var(--accent-done)', text: 'Inteligência excelente (60–80): faixa ideal de dano mágico para o late-game.' });
+      }
+
+      if (lv >= 20 && vig < 20) {
+        notes.push({ color: 'var(--accent-alert)', text: 'Vitalidade muito baixa para o seu nível atual: você corre risco de morrer com um único golpe de chefes.' });
+      } else if (lv >= 45 && vig < 30) {
+        notes.push({ color: 'var(--accent-gold)', text: 'Considere subir Vitalidade para pelo menos 30–35 antes de avançar para áreas mais agressivas.' });
+      } else if (vig > 60) {
+        notes.push({ color: 'var(--accent-gold)', text: 'Vitalidade acima de 60: o ganho de HP por ponto cai drasticamente após o Soft Cap de 60.' });
+      } else {
+        notes.push({ color: 'var(--accent-done)', text: 'Vitalidade equilibrada para o nível atual.' });
+      }
+
+      if (mnd < 18 && lv >= 25) {
+        notes.push({ color: 'var(--accent-magic)', text: 'Mente um pouco justa: subir para 20–25 permite mais casts antes de tomar frasco azul.' });
+      }
+
+      if (fth > 7) {
+        notes.push({ color: 'var(--accent-gold)', text: 'Pontos extras em Fé: lembre-se que feitiçarias de Cajado escalam com Inteligência, não com Fé.' });
+      }
+
+      document.getElementById('build-diagnostics').innerHTML = notes.map(n => `
+        <div class="surface-elevated rounded-lg p-3" style="border-left: 3px solid ${n.color};">
+          ${n.text}
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // EXPORTAR / IMPORTAR JSON & RESET
+    // -----------------------------------------------------------------------
+    function exportProgressJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'diario-terras-intermedias-progresso.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON exportado com sucesso.');
+    }
+
+    function importProgressJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error('inválido');
+          state = {
+            ...state,
+            ...parsed,
+            stats: { ...ASTROLOGER_BASE, ...(parsed.stats || {}) }
+          };
+          saveState();
+          initAll();
+          showToast('Progresso importado e sincronizado.');
+        } catch (err) {
+          showToast('Arquivo JSON inválido.');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetRota() {
+      state.completedSteps = [];
+      saveState();
+      closeResetModal();
+      updateGlobalProgress();
+      renderRota();
+      showToast('Progresso da rota resetado.');
+    }
+
+    // -----------------------------------------------------------------------
+    // INICIALIZAÇÃO
+    // -----------------------------------------------------------------------
+    document.getElementById('loot-search').addEventListener('input', renderLoot);
+
+    function initAll() {
+      applyTheme();
+      updateGlobalProgress();
+      renderRota();
+      renderSecrets();
+      renderLoot();
+      renderLocalPins();
+      renderTactics();
+      renderBuildPlanner();
+      switchTab(state.activeTab || 'rota');
+    }
+
+    loadState();
+    initAll();
+  </script>
+</body>
+</html>
